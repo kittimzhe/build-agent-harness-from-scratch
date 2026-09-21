@@ -11,8 +11,11 @@
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 ![Status](https://img.shields.io/badge/status-持续更新中-orange?style=flat)
 ![Chapters](https://img.shields.io/badge/主线16章全部完成-01·02·05–18（03/04已并入）-09f?style=flat)
+![Version](https://img.shields.io/badge/version-v1.0.1-8A2BE2?style=flat)
 
 > 📌 **当前进度**：主线 16 章全部发布 ✅（01、02、05–18；03/04 的知识点已分别并入 05/07，不单独成章，编号保留历史跳号）——`01`（LLM 调用）、`02`（消息状态）、`05`（工具循环）、`06`（工具容错）、`07`（结构化输出）、`08`（Context 治理）、`09`（记忆体系）、`10`（任务拆解与 Planning）、`11`（失败策略与反思）、`12`（Checkpoint 与状态恢复）、`13`（封装 Mini Agent Runtime）、`14`（可观测：Trace/日志/回放）、`15`（终止条件·权限·安全）、`16`（MCP/A2A/Skills 接入）、`17`（实战项目：深度研究助手 Agent）、`18`（部署交付：FastAPI + Docker）。「调用 → 状态 → 循环 → 容错 → 结构化 → 治理 → 记忆 → 规划 → 反思 → 保进度 → 封 runtime → 可观测 → 安全 → 接协议 → 做项目 → 上服务」主线闭环。
+
+> 🏷️ **版本与发布**：稳定版见 [Releases](https://github.com/kittimzhe/build-agent-harness-from-scratch/releases)（当前 `v1.0.1`；首个稳定版 `v1.0.0` @ `1775c76`）。本 docsify 站**实时构建自 `main` 分支**——改版即上线、不固定在某个 tag；要锁定内容以 tag / Releases 的 commit 为准。
 
 [快速开始](#-快速开始) • [教程大纲](教程目录大纲.md) • [面试题库](面试题库.md) • [常见问题](新手入门与常见问题.md) • [更新日志](教程更新日志.md)
 
@@ -115,6 +118,16 @@
 
 ## 🚀 快速开始
 
+> 🧭 **首次阅读推荐路径**（最短爬坡，其余按需回看）：`01 → 02 → 05 → 06 → 12 → 13 → 14 → 18`——先让模型动起来，再装工具手脚（05/06），再保进度（12）、封 Runtime（13）、可观测（14），最后上服务（18）；中间的 Context 治理 / 记忆 / 规划 / 反思做实战时再深挖。
+>
+> ⚡ **10 分钟 smoke（全离线，无需 Key）**：
+> ```bash
+> pip install -r requirements.txt pytest
+> python -m pytest tests/            # 21 条单测，全部离线
+> python examples/05_tool_loop.py    # 离线段看「聊天 → 行动」循环
+> python projects/deep_research/main.py --offline   # 17 章实战全流程
+> ```
+
 1. **克隆仓库并进入项目目录**
 
    ```bash
@@ -156,6 +169,19 @@
 - **内容构成**：18 章系统正文（持续更新，见顶部进度）+ 每章可运行源码 + 面试题库 + 术语表 + 实战项目。
 - **代码结构**：内核在 `harness/`（随章节生长），案例在 `examples/`，正文用中文文件名。内核只加能力、不改已公开接口。
 - **更新承诺**：Agent 技术栈在快速演进，本仓库会跟随 context / harness / runtime / protocol 这条主线持续更新。若有帮助，欢迎 **Star** ⭐。
+
+## 🧭 已知限制（Known Limitations）
+
+- **在线 vs 离线**：第 01/02/05（`--real` 段）/17/18 的「真实模型」路径需要 API Key；其余章节与所有章节的**离线替身**、以及 `tests/` 与 CI 都不需要 Key（用例见 FAQ §4）。离线替身验证的是「循环/编排形态」，**不测模型真实推理质量**。
+- **站内锚点**：正文锚点按 docsify 站 slug 规则生成，GitHub 网页端跳转可能有偏差，以 docsify 站为准。
+- **站内搜索**：docsify 搜索索引缓存于浏览器 localStorage（约 1 天过期），改版后老访客搜索错位清一次缓存即可。
+
+## 🗺 v1.x 路线图（方向，不含日期）
+
+- 流式输出 `stream()` + 复用同一套重试（同步路径的 `_with_retry` 已覆盖，流式尚未）
+- 观测实战：Langfuse / LangSmith 接入（`Tracer.record` 已留好事件接点，见第 14 章）
+- 协议实战加深：A2A 多 Agent 协作、MCP Server 自建
+- 评估集扩展：把草稿评审 / 结构化抽取等纳入离线 eval（当前 3 条优质断言起底）
 
 ---
 
